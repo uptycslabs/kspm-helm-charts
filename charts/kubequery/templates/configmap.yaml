@@ -73,6 +73,9 @@ data:
     --distributed_tls_read_endpoint=/agent/distributed_read
     --distributed_tls_write_endpoint=/agent/distributed_write
     --disable_distributed=false
+  {{- if .Values.uptycsProtectDisabled }}
+    --disable_uptycs_protect={{ .Values.uptycsProtectDisabled }}
+  {{- end }}
     --disable_uptycs_protect={{ .Values.uptycsProtectDisabled }}
     --distributed_interval=0
     --distributed_tls_max_attempts=3

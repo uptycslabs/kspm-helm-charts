@@ -29,3 +29,9 @@ rules:
 - apiGroups: ["compliance.uptycs.io"]
   resources: ["compliancerules"]
   verbs: ["create", "update", "patch", "watch"]
+{{- if not .Values.uptycsProtectDisabled }}
+# Remediation actions (network policy isolation) are enabled only with Uptycs Protect flag.
+- apiGroups: ["networking.k8s.io"]
+  resources: ["networkpolicies"]
+  verbs: ["get", "create", "update", "delete"]
+{{- end }}

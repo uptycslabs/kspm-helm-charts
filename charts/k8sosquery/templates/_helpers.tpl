@@ -400,6 +400,8 @@ data:
     --yara_process_events_min_age=30
     --yara_process_events_scan_all_at_startup=true
     --yara_process_limit_mem_used=10485760
+    --enable_windows_containerd=true
+    --auto_flags_update=false
 {{- end }}
 
 {{/*

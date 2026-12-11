@@ -266,3 +266,30 @@ serviceAccount:
   # The name of the service account to use.
   # If not set and create is true, a name is generated using the fullname template
   name: ""
+
+# K8sosquery on Windows nodes. The Linux DaemonSet(s) above only run on kubernetes.io/os=linux nodes;
+# this separate DaemonSet runs the Windows image on kubernetes.io/os=windows nodes.
+# The pod runs as a Windows HostProcess container (requires containerd 1.7+ / K8s 1.26+).
+windowsDaemonset:
+  enabled: true
+  name: uptycs-osquery-windows
+  image_name: uptycs/k8sosquery-windows:5.23.1.13-Uptycs-x64-202609290658-nanoserver-ltsc2022-OPS-10538-windows-aks-osquery
+  pullPolicy: IfNotPresent
+  # The image entrypoint is the relative path "uptycs\\entrypoint.cmd" (WORKDIR C:\). A HostProcess
+  # container runs on the host, where C:\ is not the image root, so it must be resolved from
+  # %CONTAINER_SANDBOX_MOUNT_POINT% (e.g. C:\hpc, no trailing backslash).
+  command: ["cmd.exe", "/S", "/C", "%CONTAINER_SANDBOX_MOUNT_POINT%\\uptycs\\entrypoint.cmd"]
+  # osqueryd's watcher refuses to start the worker from the HostProcess sandbox path
+  # (C:\hpc\Program Files\...) with "osqueryd has unsafe permissions". The entrypoint forwards
+  # these args to osqueryd.
+  args: ["--allow_unsafe=true"]
+  env: []
+  resources:
+    limits:
+      cpu: 1000m
+      memory: 500Mi
+    requests:
+      cpu: 200m
+      memory: 100Mi
+  tolerations: []
+  affinity: {}

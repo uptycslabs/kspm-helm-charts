@@ -108,10 +108,11 @@ spec:
       {{- with include "k8sosquery.affinity" (dict "affinity" $.Values.daemonset.affinity "expressions" $expressions "onePodPerNode" true) }}
       {{- . | trim | nindent 6 }}
       {{- end }}
-      {{- if and $group.nodeSelector (not $selectorIsList) }}
       nodeSelector:
+        kubernetes.io/os: linux
+        {{- if and $group.nodeSelector (not $selectorIsList) }}
         {{- toYaml $group.nodeSelector | nindent 8 }}
-      {{- end }}
+        {{- end }}
       hostPID: true
       hostIPC: true
       hostNetwork: true

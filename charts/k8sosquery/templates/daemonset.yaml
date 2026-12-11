@@ -53,11 +53,9 @@ spec:
       {{- with include "k8sosquery.affinity" (dict "affinity" .Values.daemonset.affinity "expressions" $exclude "onePodPerNode" (gt (len $groups) 0)) }}
       {{- . | trim | nindent 6 }}
       {{- end }}
-      # nodeSelector:
-      #   node-role.kubernetes.io/worker: ''
-      # If this daemonset should be restricted to a set of nodes, use node selector to specify the node label(s)
-      # nodeSelector:
-      #  app: uptycs-osquery
+      # This DaemonSet runs the Linux image; Windows nodes are covered by the windows DaemonSet.
+      nodeSelector:
+        kubernetes.io/os: linux
       hostPID: true
       hostIPC: true
       hostNetwork: true

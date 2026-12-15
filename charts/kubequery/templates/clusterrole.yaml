@@ -34,4 +34,8 @@ rules:
 - apiGroups: ["networking.k8s.io"]
   resources: ["networkpolicies"]
   verbs: ["get", "create", "update", "delete"]
+# Pod isolation labels the target pod so that its isolation policy selects only that pod.
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["patch"]
 {{- end }}
